@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .settings-container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      width: 450px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #3949ab;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    h3 {
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    #theme-toggle {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      background: #3949ab;
+      color: #fff;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    #theme-toggle:hover {
+      background: #303f9f;
+    }
+
+    form input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    form input:focus {
+      border: 1px solid #3949ab;
+    }
+
+    form button {
+      width: 100%;
+      padding: 12px;
+      background: #3949ab;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      background: #303f9f;
+    }
+
+    /* Dark mode styles */
+    body.dark-mode {
+      background: #121212;
+      color: #f1f1f1;
+    }
+
+    body.dark-mode .settings-container {
+      background: #1e1e1e;
+      color: #f1f1f1;
+    }
+
+    body.dark-mode input {
+      background: #2c2c2c;
+      color: #fff;
+      border: 1px solid #555;
+    }
+
+    body.dark-mode #theme-toggle,
+    body.dark-mode form button {
+      background: #bb86fc;
+      color: #000;
+    }
+
+    body.dark-mode #theme-toggle:hover,
+    body.dark-mode form button:hover {
+      background: #9a67ea;
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <h2>⚙️ Settings</h2>
+
+    <section>
+      <h3>Theme</h3>
+      <button id="theme-toggle">Toggle Light/Dark Mode</button>
+    </section>
+
+    <section>
+      <h3>Change Password</h3>
+      <form id="password-form">
+        <input type=

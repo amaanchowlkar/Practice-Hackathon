@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Students - Saboo Siddik Polytechnic</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 2rem;
+      color: #333;
+    }
+
+    h2 {
+      color: #3949ab;
+      margin-bottom: 1rem;
+    }
+
+    form {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    input {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      flex: 1 1 200px;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      background: #3949ab;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #303f9f;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      background: white;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #3949ab;
+      color: white;
+    }
+
+    tr:hover {
+      background: #f1f1f1;
+    }
+
+    .action-btn {
+      background: #e53935;
+      border: none;
+      color: white;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .action-btn:hover {
+      background: #c62828;
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Management - Saboo Siddik Polytechnic</h2>
+
+  <form id="add-student">
+    <input type="text" placeholder="Name" required>
+    <input type="text" placeholder="Roll No" required>
+    <input type="text" placeholder="Course / Diploma Year" value="Diploma 2nd Year" required>
+    <button type="submit">Add Student</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Roll No</th><th>Course</th><th>Actions</th></tr>
+    </thead>
+    <tbody id="student-list"></tbody>
+  </table>
+
+  <script>
+    const addForm = document.getElementById("add-student");
+    const studentList = document.getElementById("student-list");
+
+    // Load students from localStorage or start with a few demo students
+    let students = JSON.parse(localStorage.getItem("students")) || [
+      { name: "Amaan Chowlkar", roll: "240826", course: "Diploma 2nd Year" },
+      { name: "Rahul Mehta", roll: "240827", course: "Diploma 2nd Year" },
+      { name: "Sneha Patel", roll: "240828", course: "Diploma 2nd Year" }
+    ];
+
+    function saveStudents() {
+      localStorage.setItem("students", JSON.stringify(students));
+    }
+
+    function renderStudents() {
+      studentList.innerHTML = "";
+      students.forEach((s, index) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${s.name}</td>
+          <td>${s.roll}</td>
+          <td>${s.course}</td>
+          <td><button class="action-btn" onclick="deleteStudent(${index})">Delete</button></td>
+        `;
+        studentList.appendChild(tr);
+      });
+    }
+
+    window.deleteStudent = function(index) {
+      if(confirm(`Delete student ${students[index].name}?`)) {
+        students.splice(index, 1);
+        saveStudents();
+        renderStudents();
+      }
+    }
+
+    addForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = addForm[0].value.trim();
+      const roll = addForm[1].value.trim();
+      const course = addForm[2].value.trim();
+
+      if(!name || !roll) return;
+
+      students.push({ name, roll, course });
+      saveStudents();
+      renderStudents();
+
+      addForm.reset();
+      addForm[2].value = "Diploma 2nd Year"; // Reset default course
+    });
+
+    // Initial render
+    renderStudents();
+  </script>
+</body>
+</html>

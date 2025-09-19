@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Marks Management - Saboo Siddik Polytechnic</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 2rem;
+      color: #333;
+    }
+
+    h2 {
+      color: #3949ab;
+      margin-bottom: 1rem;
+    }
+
+    form {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    input {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      flex: 1 1 150px;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      background: #3949ab;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #303f9f;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      background: white;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #3949ab;
+      color: white;
+    }
+
+    tr:hover {
+      background: #f1f1f1;
+    }
+
+    .action-btn {
+      background: #e53935;
+      border: none;
+      color: white;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .action-btn:hover {
+      background: #c62828;
+    }
+  </style>
+</head>
+<body>
+  <h2>Marks Management - Saboo Siddik Polytechnic</h2>
+
+  <form id="add-marks">
+    <input type="text" placeholder="Roll No" required>
+    <input type="number" placeholder="Maths" min="0" max="100" required>
+    <input type="number" placeholder="Science" min="0" max="100" required>
+    <input type="number" placeholder="English" min="0" max="100" required>
+    <button type="submit">Save Marks</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Maths</th>
+        <th>Science</th>
+        <th>English</th>
+        <th>Total</th>
+        <th>Percentage</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="marks-display"></tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById("add-marks");
+    const display = document.getElementById("marks-display");
+
+    // Load marks from localStorage or start with some demo marks
+    let marksList = JSON.parse(localStorage.getItem("marksList")) || [
+      { roll: "240826", maths: 85, science: 90, english: 78 },
+      { roll: "240827", maths: 72, science: 80, english: 75 },
+      { roll: "240828", maths: 88, science: 82, english: 79 }
+    ];
+
+    function saveMarks() {
+      localStorage.setItem("marksList", JSON.stringify(marksList));
+    }
+
+    function renderMarks() {
+      display.innerHTML = "";
+      marksList.forEach((m, index) => {
+        const total = m.maths + m.science + m.english;
+        const perc = ((total / 300) * 100).toFixed(2);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${m.roll}</td>
+          <td>${m.maths}</td>
+          <td>${m.science}</td>
+          <td>${m.english}</td>
+          <td>${total}</td>
+          <td>${perc}%</td>
+          <td>
+            <button class="action-btn" onclick="deleteMark(${index})">Delete</button>
+          </td>
+        `;
+        display.appendChild(tr);
+      });
+    }
+
+    window.deleteMark = function(index) {
+      if(confirm(`Delete marks for Roll No: ${marksList[index].roll}?`)) {
+        marksList.splice(index, 1);
+        saveMarks();
+        renderMarks();
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const roll = form[0].value.trim();
+      const maths = parseInt(form[1].value);
+      const science = parseInt(form[2].value);
+      const english = parseInt(form[3].value);
+
+      if(!roll) return;
+
+      marksList.push({ roll, maths, science, english });
+      saveMarks();
+      renderMarks();
+
+      form.reset();
+    });
+
+    // Initial render
+    renderMarks();
+  </script>
+</body>
+</html>

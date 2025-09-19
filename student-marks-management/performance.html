@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Performance & Analytics</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #3949ab;
+      text-align: center;
+    }
+
+    .chart-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      max-width: 800px;
+      width: 90%;
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 400px !important;
+    }
+  </style>
+</head>
+<body>
+  <h2>📊 Performance & Analytics</h2>
+  <div class="chart-card">
+    <canvas id="myChart"></canvas>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('myChart').getContext('2d');
+    const myChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: [
+          'Applied Mathematics III',
+          'Data Structures',
+          'DBMS',
+          'Computer Networks',
+          'Operating Systems',
+          'Professional Practices'
+        ],
+        datasets: [{
+          label: 'Marks',
+          data: [82, 88, 80, 75, 84, 90],
+          backgroundColor: [
+            '#3949ab',
+            '#1e88e5',
+            '#43a047',
+            '#fbc02d',
+            '#fb8c00',
+            '#e53935'
+          ],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#3949ab',
+            titleColor: '#fff',
+            bodyColor: '#fff'
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            title: {
+              display: true,
+              text: 'Marks',
+              color: '#333',
+              font: { size: 14 }
+            }
+          },
+          x: {
+            title: {
+              display: true,
+              text: 'Subjects',
+              color: '#333',
+              font: { size: 14 }
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

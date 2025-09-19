@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Report Card - Amaan Chowlkar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      background: #f4f7fb;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .report-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      max-width: 800px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #3949ab;
+    }
+
+    .student-info {
+      background: #e8eaf6;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    .student-info p {
+      margin: 5px 0;
+      font-weight: 500;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: #3949ab;
+      color: white;
+    }
+
+    tr:hover {
+      background: #f1f1f1;
+    }
+
+    .analysis {
+      background: #fce4ec;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .analysis p {
+      margin: 6px 0;
+      font-weight: 600;
+    }
+
+    .grade {
+      font-size: 1.2rem;
+      color: #2e7d32;
+    }
+
+    .remarks {
+      font-style: italic;
+      color: #6a1b9a;
+    }
+
+    @media (max-width: 600px) {
+      .report-container {
+        padding: 1rem;
+      }
+      table, th, td {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="report-container">
+    <h2>Student Report Card</h2>
+
+    <div class="student-info">
+      <p><b>Name:</b> Amaan Chowlkar</p>
+      <p><b>Roll No:</b> 240826</p>
+      <p><b>Course:</b> Diploma in Computer Engineering (2nd Year)</p>
+      <p><b>College:</b> Saboo Siddik Polytechnic</p>
+      <p><b>Semester:</b> 3</p>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Applied Mathematics III</td><td>82</td><td>A</td></tr>
+        <tr><td>Data Structures</td><td>88</td><td>A+</td></tr>
+        <tr><td>Database Management System</td><td>80</td><td>A</td></tr>
+        <tr><td>Computer Networks</td><td>75</td><td>B+</td></tr>
+        <tr><td>Operating Systems</td><td>84</td><td>A</td></tr>
+        <tr><td>Professional Practices</td><td>90</td><td>A+</td></tr>
+      </tbody>
+    </table>
+
+    <div class="analysis">
+      <p><b>Total Marks:</b> 499 / 600</p>
+      <p><b>Percentage:</b> 83.1%</p>
+      <p class="grade"><b>Overall Grade:</b> A</p>
+      <p class="remarks">Remarks: Excellent performance! Keep it up 🚀</p>
+    </div>
+  </div>
+</body>
+</html>
